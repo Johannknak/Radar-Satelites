@@ -72,7 +72,7 @@ const state = {
 };
 const simNowMs = () => Date.now() + state.timeOffset;
 const simNow = () => new Date(simNowMs());
-const sensorsLive = () => performance.now() - state.sensorAt < 1500;
+const sensorsLive = () => !!state.sensorR && performance.now() - state.sensorAt < 1500;
 const siren = new Siren();
 
 // ---------------------------------------------------------------- loading (starts before the click)
@@ -87,8 +87,10 @@ async function loadCatalog() {
     if (r.ok) manifest = await r.json();
   } catch { /* no local data: fall back to CelesTrak */ }
   const texts = {};
-  await Promise.all(GROUPS.map(async (g) => {
-    const urls = manifest ? [`data/${g.file}`] : [`data/${g.file}`, celestrakUrl(g)];
+  // With a manifest, only fetch the groups that were actually downloaded; without one, go to CelesTrak.
+  const groups = manifest ? GROUPS.filter((g) => manifest.groups?.[g.id]) : GROUPS;
+  await Promise.all(groups.map(async (g) => {
+    const urls = manifest ? [`data/${g.file}`] : [celestrakUrl(g)];
     for (const url of urls) {
       try {
         const r = await fetch(url);
@@ -389,7 +391,7 @@ function buildSettings() {
     if (!iss) return toast('A ISS não está no catálogo carregado.');
     const p = state.sky.nextPass(iss.satrec, new Date(simNowMs() + 60e3), state.obs, { minEl: 10, hours: 48 });
     if (!p) return toast('Nenhuma passagem da ISS nas próximas 48 h.');
-    state.timeOffset = p.start.getTime() - 20e3 - Date.now();
+    state.timeOffset = p.start.getTime() - 8e3 - Date.now(); // a few seconds before it rises
     state.selected = iss;
     resetTimeDependent();
     $('settings').hidden = true;
@@ -481,7 +483,7 @@ function frame() {
   state.hits = [];
   const t = simNowMs();
   $('cam').hidden = !(state.camera && state.view === 'ar');
-  if (state.view === 'radar') drawRadar(w, h, t); else drawAR(w, h, t);
+  if (state.view === 'radar') { drawRadar(w, h, t); $('hud').textContent = ''; } else drawAR(w, h, t);
   requestAnimationFrame(frame);
 }
 
@@ -489,8 +491,8 @@ const visibleSats = () => state.sats.filter((s) => s.look && state.layers.has(s.
 const isSpecial = (s) => s.cat === 'stations' || s === state.selected;
 
 function drawRadar(w, h, t) {
-  const cx = w / 2, cy = h * 0.52;
-  const r = Math.min(w * 0.46, h * 0.36);
+  const cx = w / 2, cy = h * 0.58;
+  const r = Math.min(w * 0.4, h * 0.26);
   const toXY = (az, el) => { const rr = (r * (90 - el)) / 90; return [cx + rr * Math.sin(az * D2R), cy - rr * Math.cos(az * D2R)]; };
 
   ctx.fillStyle = '#020806'; ctx.fillRect(0, 0, w, h);

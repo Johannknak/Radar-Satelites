@@ -2,7 +2,7 @@
 
 **Point your phone at the sky and see what's flying over your head right now**: the International Space Station, CubeSats, GPS satellites, Starlink trains and thousands of pieces of space junk. When the ISS rises above you, the phone sounds a siren and a dramatic announcer tells you to look up.
 
-**▶ Live:** `https://<your-user>.github.io/radar-satelites/` (open it on your phone)
+**▶ Live:** https://johannknak.github.io/Radar-Satelites/ (open it on your phone)
 
 > UI in Brazilian Portuguese. Works fully client-side: your location never leaves the device.
 
