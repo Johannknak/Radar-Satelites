@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#020806">
+  <title>Radar de Satélites</title>
+  <meta name="description" content="Aponte o celular para o céu e veja quais satélites, estações espaciais e pedaços de lixo espacial estão passando sobre você agora.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <video id="cam" playsinline muted autoplay hidden></video>
+  <canvas id="view"></canvas>
+
+  <header id="top">
+    <div class="brand">RADAR DE SATÉLITES</div>
+    <div id="clock"></div>
+    <div id="where"></div>
+  </header>
+
+  <div id="alarm" hidden>
+    <div>🚨 A ESTAÇÃO ESPACIAL ESTÁ EM CIMA DE TI 🚨</div>
+    <small>Olha pra cima. Tem gente lá dentro.</small>
+  </div>
+
+  <aside id="counts" class="panel"></aside>
+  <div id="hud"></div>
+  <section id="card" class="panel" hidden></section>
+
+  <section id="settings" class="panel" hidden>
+    <h3>Camadas</h3>
+    <div id="layers"></div>
+
+    <h3>Tempo</h3>
+    <div class="row">
+      <button data-time="-3600">−1 h</button>
+      <button data-time="600">+10 min</button>
+      <button data-time="3600">+1 h</button>
+      <button data-time="0">Agora</button>
+    </div>
+    <div class="row"><button id="jumpIss">⏩ Pular pra próxima passagem da ISS</button></div>
+
+    <h3>Bússola</h3>
+    <label>Correção (declinação magnética): <b id="offsetVal"></b>
+      <input id="offset" type="range" min="-45" max="45" step="0.5">
+    </label>
+    <div class="row"><button id="calSun">☀️ Calibrar apontando pro Sol</button></div>
+    <label>Campo de visão: <b id="fovVal"></b>
+      <input id="fov" type="range" min="30" max="100" step="1">
+    </label>
+
+    <h3>Extras</h3>
+    <div class="row">
+      <button id="camToggle">📷 Câmera</button>
+      <button id="soundToggle"></button>
+      <button id="testAlarm">🚨 Testar alarme</button>
+    </div>
+    <p id="dataInfo" class="small"></p>
+  </section>
+
+  <nav id="bottom">
+    <button data-view="radar" class="on">Radar</button>
+    <button data-view="ar">Apontar</button>
+    <button id="settingsBtn">⚙️</button>
+  </nav>
+
+  <div id="start">
+    <h1>RADAR DE<br>SATÉLITES</h1>
+    <p>Descobre o que está passando sobre a tua cabeça agora, da Estação Espacial a pedaços de lixo espacial.</p>
+    <button id="go">LIGAR RADAR</button>
+    <p id="startMsg" class="small">Usa localização, bússola e (se quiser) câmera. Nada sai do teu celular.</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

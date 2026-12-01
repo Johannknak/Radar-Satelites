@@ -1,0 +1,19 @@
+{
+  "name": "radar-satelites",
+  "version": "1.0.0",
+  "description": "Point your phone at the sky and see which satellites, space stations and pieces of space junk are overhead right now.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "tle": "node scripts/update-tle.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "satellite.js": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
